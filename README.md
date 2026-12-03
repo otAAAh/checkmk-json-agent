@@ -5,18 +5,36 @@
 [![Frontend build](https://github.com/otAAAh/checkmk-json-agent/actions/workflows/frontend-build.yml/badge.svg)](https://github.com/otAAAh/checkmk-json-agent/actions/workflows/frontend-build.yml)
 [![Checkmk agent 2.4+](https://img.shields.io/badge/Checkmk_agent-2.4%2B-15d1a0?logo=checkmk&logoColor=white)](https://github.com/otAAAh/checkmk-json-agent/actions/workflows/ci.yml)
 [![Checkmk explorer 2.5+](https://img.shields.io/badge/Checkmk_explorer-2.5%2B-15d1a0?logo=checkmk&logoColor=white)](https://github.com/otAAAh/checkmk-json-agent/actions/workflows/frontend-build.yml)
-[![Checkmk 3.0 ready](https://img.shields.io/badge/Checkmk_3.0-ready-15d1a0?logo=checkmk&logoColor=white)](#compatibility)
+[![Maintenance mode: 2.4 and 2.5 only](https://img.shields.io/badge/maintenance_mode-2.4_%2B_2.5_only-orange?logo=checkmk&logoColor=white)](#compatibility)
 [![License: GPL v2](https://img.shields.io/badge/License-GPLv2-blue.svg)](LICENSE)
+
+> [!IMPORTANT]
+> **This plugin is moving into Checkmk itself, and is no longer developed here.**
+>
+> The JSON API special agent becomes part of Checkmk, starting with **Checkmk 3.0**.
+> On 3.0 and later, use the built-in agent instead of this extension package.
+>
+> This repository is now **in maintenance mode**:
+>
+> - **Checkmk 2.4 and 2.5** stay supported. They get bug fixes and security fixes
+>   for as long as Checkmk maintains these lines.
+> - **No new features** will be added here. Feature requests and new work go to
+>   Checkmk itself.
+> - **Checkmk 3.0 and later** are not supported by this package. Use the agent
+>   that ships with Checkmk.
+>
+> Bug reports for 2.4 and 2.5 are still welcome as
+> [issues](https://github.com/otAAAh/checkmk-json-agent/issues).
 
 A generic Checkmk **special agent for monitoring any HTTP/JSON API** — query a
 `/health` or `/status` endpoint, extract fields by path, and turn them into
 Checkmk services with thresholds and metrics. No custom Python, no MKP
 development per integration: it's all one Setup rule.
 
-Targets **Checkmk 2.4+** and the current stable plugin APIs
+Targets **Checkmk 2.4 and 2.5** and the current stable plugin APIs
 (`cmk.agent_based.v2`, `cmk.rulesets.v1`, `cmk.server_side_calls.v1`,
-`cmk.graphing.v1`). See [Compatibility](#compatibility) for what that covers on
-the 3.0 line.
+`cmk.graphing.v1`). On Checkmk 3.0 and later the agent is built in — see
+[Compatibility](#compatibility).
 
 ## Features
 
@@ -180,20 +198,21 @@ the 3.0 line.
 
 ## Requirements
 
-- Checkmk 2.4.0 or newer (any edition)
+- Checkmk 2.4 or 2.5 (any edition)
 
 ## Compatibility
 
 | Checkmk line | Status |
 | --- | --- |
-| **2.4** | Supported. Covered by CI on every push (`2.4.0-latest`). |
-| **2.5** | Supported. Covered by CI on every push (newest published daily). |
-| **3.0** | Supported. Verified by hand — the plugin installs and all of its modules import against 3.0's `cmk.agent_based.v2`, `cmk.rulesets.v1`, `cmk.server_side_calls.v1` and `cmk.graphing.v1` on Python 3.14. **Not yet covered by CI**, because no public `checkmk/check-mk-raw` 3.0 image exists to run it against; the CI job already asks for one on every run and starts testing 3.0 the day it appears. |
+| **2.4** | Maintained: bug fixes and security fixes, no new features. Covered by CI on every push (`2.4.0-latest`). |
+| **2.5** | Maintained: bug fixes and security fixes, no new features. Covered by CI on every push (newest published daily). |
+| **3.0+** | Not supported by this package. The JSON API agent is part of Checkmk from 3.0 on — use the built-in agent. |
 
 The agent branches on the password-store API (public
 `cmk.password_store.v1_unstable` on 2.5+, an internal fallback on 2.4), which is
 the only place the lines differ for this plugin. The MKP declares a minimum of
-2.4.0 and no upper bound, so it installs on any newer line.
+2.4.0 and no upper bound, so it would still install on 3.0 — don't: use the
+agent that ships with Checkmk there.
 
 ## Installation
 
